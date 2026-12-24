@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "cfc6e064ee7d1ec174fbbe775427bd4661053cea1dab3aa5092ebe4ff7921073",
-      "source": {
-        "revision": "30bc2de9cee5c6b24a76c5e529958f48c2e5caa8",
-        "path": "README.md",
-        "sha256": "1193b19ef7891bc89da89942589eb8c448cd855f44ab5aee584b6838472ea3c5",
-        "authors": [
-          "Harry E. Neel"
-        ],
-        "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines two through five, examples on lines ten and twelve, and the computation on line fourteen.",
-        "prior_credit": "Harry E. Neel supplied the sequence and examples. Amiram Eldar corrected the printed list and supplied the program. The three further values are a reproduction of the stated search."
-      },
       "reading": {
         "en": {
           "statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nThe $50000$th prime is $611953$. With both endpoints among these first $50000$ primes, the complete list of smaller members consists of the following $36$ values printed in A396234\n\n$2333,3323,12143,21143,21341,23893$\n\n$30097,32303,33023,123401,213223,221233$\n\n$230303,238093,245783,254873,278543,280933$\n\n$289033,300233,302411,302983,304211,312401$\n\n$323003,329083,336397,340121,342101,344963$\n\n$396443,398023,401231,413201,475283,478253$\n\nfollowed by $482753,566653,574283$. These last three values come from reproducing the search at the program’s stated limit.\n\nFor the first pair the orbits are $2333\\to31\\to10\\to1$ and $2339\\to103\\to10\\to1$, with $S(1)=1$. The primes $3301,3307$ are consecutive. The first is happy but the second is not, so $3301$ is excluded.",
@@ -35,7 +23,43 @@
           "title": "前五万个素数中相差六且首轮迭代值均为素数的相邻快乐素数对",
           "value": "逐一检查整个区间可以核实相邻条件、末端范围以及只有一端是快乐数时的排除规则。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first conjunct counts primes up to and including the cutoff. The list covers starts whose upper endpoint is within range. The example identities and the exclusion of 3301 are included explicitly.",
+        "correspondence": {
+          "conclusion": "Exact membership, the prime cutoff and the example orbits.",
+          "correspondence": "The digit list is decimal. Squaring and adding ignores its order. Each endpoint has its own existential iterate. Both first images must be prime. Excluding every prime strictly inside the gap enforces adjacency. The first conjunct counts primes up to and including the cutoff. The list covers starts whose upper endpoint is within range. The example identities and the exclusion of 3301 are included explicitly.",
+          "definitions": "Require $p+6\\le 611953$. The limit counts primes. The iteration is unrestricted in length.",
+          "hypotheses": "A start whose larger partner is within the cutoff.",
+          "reviewer": "site-review-mVd6K7BnAaoW20OFPX4CEGoWVV0R5Sp8axa6NoJ5Wkw",
+          "scope": "The first conjunct counts primes up to and including the cutoff. The list covers starts whose upper endpoint is within range. The example identities and the exclusion of 3301 are included explicitly.",
+          "source_statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nThe $50000$th prime is $611953$. With both endpoints among these first $50000$ primes, the complete list of smaller members consists of the following $36$ values printed in A396234\n\n$2333,3323,12143,21143,21341,23893$\n\n$30097,32303,33023,123401,213223,221233$\n\n$230303,238093,245783,254873,278543,280933$\n\n$289033,300233,302411,302983,304211,312401$\n\n$323003,329083,336397,340121,342101,344963$\n\n$396443,398023,401231,413201,475283,478253$\n\nfollowed by $482753,566653,574283$. These last three values come from reproducing the search at the program’s stated limit.\n\nFor the first pair the orbits are $2333\\to31\\to10\\to1$ and $2339\\to103\\to10\\to1$, with $S(1)=1$. The primes $3301,3307$ are consecutive. The first is happy but the second is not, so $3301$ is excluded."
+        },
+        "dependencies": "Decimal digits, list sum, primality, iteration and the natural order.",
+        "domains": "Require $p+6\\le 611953$. The limit counts primes. The iteration is unrestricted in length.",
+        "evidence": {
+          "audit_sha256": "a81d9cd28bf84672bfdbf8e05c9cd523681bf1187b03b35cef75ef2b9615f8fa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "86c38d1534efa03031a28ae00015718761a2ead6a19b8285fe39cc1594468b4a"
+        },
+        "nonvacuity": "The pair beginning at 2333 is included and the pair beginning at 3301 is excluded.",
+        "preparer": "site-publication-30bc2de9cee5c6b24a76c5e529958f48c2e5caa8",
+        "reviewer": "site-review-mVd6K7BnAaoW20OFPX4CEGoWVV0R5Sp8axa6NoJ5Wkw",
+        "source_sha256": "1193b19ef7891bc89da89942589eb8c448cd855f44ab5aee584b6838472ea3c5",
+        "target_digest": "cfc6e064ee7d1ec174fbbe775427bd4661053cea1dab3aa5092ebe4ff7921073"
+      },
+      "source": {
+        "authors": [
+          "Harry E. Neel"
+        ],
+        "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines two through five, examples on lines ten and twelve, and the computation on line fourteen.",
+        "path": "README.md",
+        "prior_credit": "Harry E. Neel supplied the sequence and examples. Amiram Eldar corrected the printed list and supplied the program. The three further values are a reproduction of the stated search.",
+        "revision": "30bc2de9cee5c6b24a76c5e529958f48c2e5caa8",
+        "sha256": "1193b19ef7891bc89da89942589eb8c448cd855f44ab5aee584b6838472ea3c5"
+      },
+      "state": "ready",
+      "target_digest": "cfc6e064ee7d1ec174fbbe775427bd4661053cea1dab3aa5092ebe4ff7921073"
     }
   }
 }

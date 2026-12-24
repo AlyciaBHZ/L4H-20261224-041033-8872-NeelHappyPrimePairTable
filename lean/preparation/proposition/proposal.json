@@ -1,0 +1,183 @@
+{
+  "clauses": [
+    {
+      "excerpt": "squares of their digits",
+      "id": "decimal",
+      "lean_fragment": "Nat.digits 10 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "sums of the squares",
+      "id": "square",
+      "lean_fragment": "map (fun x => x ^ 2)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "eventually reach a value of 1",
+      "id": "orbit",
+      "lean_fragment": "∃ k : ℕ, neelStep^[k] n = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p, p+6",
+      "id": "gap",
+      "lean_fragment": "p.Prime ∧ (p + 6).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "consecutive primes",
+      "id": "adjacent",
+      "lean_fragment": "∀ t : ℕ, p < t → t < p + 6 → ¬ t.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both primes eventually reach",
+      "id": "both",
+      "lean_fragment": "neelHappy p ∧ neelHappy (p + 6)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "first iteration of both terms are also prime",
+      "id": "images",
+      "lean_fragment": "(neelStep p).Prime ∧ (neelStep (p + 6)).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2333,3323,12143,21143,21341,23893,30097,32303,33023,123401,213223,",
+      "id": "start",
+      "lean_fragment": "2333,3323,12143,21143,21341,23893,30097,32303,33023,123401,213223,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "221233,230303,238093,245783,254873,278543,280933,289033,300233,",
+      "id": "middle",
+      "lean_fragment": "221233,230303,238093,245783,254873,278543,280933,289033,300233,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "302411,302983,304211,312401,323003,329083,336397,340121,342101,344963,396443,398023,401231,413201,475283,478253",
+      "id": "last",
+      "lean_fragment": "302411,302983,304211,312401,323003,329083,336397,340121,342101,344963,396443,398023,401231,413201,475283,478253",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "seq[50000]",
+      "id": "count",
+      "lean_fragment": "((List.range 611954).filter (fun n => decide n.Prime)).length = 50000",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prime[Range[lim]]",
+      "id": "lastprime",
+      "lean_fragment": "Nat.Prime 611953",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "seq[50000]",
+      "id": "extent",
+      "lean_fragment": "p + 6 ≤ 611953 → (neelPair p ↔ p ∈ neelStarts)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "seq[50000]",
+      "id": "extra",
+      "lean_fragment": "482753,566653,574283",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(2333, 2339)",
+      "id": "first",
+      "lean_fragment": "neelStep 2333 = 31 ∧ neelStep 2339 = 103",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "31 --> 3^2",
+      "id": "orbitone",
+      "lean_fragment": "neelStep 31 = 10 ∧ neelStep 103 = 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1^2 = 1",
+      "id": "finish",
+      "lean_fragment": "neelStep 10 = 1 ∧ neelStep 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p=3301",
+      "id": "counter",
+      "lean_fragment": "Nat.Prime 3301 ∧ Nat.Prime 3307",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "not a happy prime",
+      "id": "failure",
+      "lean_fragment": "neelHappy 3301 ∧ ¬ neelHappy 3307 ∧ ¬ neelPair 3301",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-30bc2de9cee5c6b24a76c5e529958f48c2e5caa8",
+  "reading": {
+    "en": {
+      "contribution": "Checking the whole interval tests adjacency, the endpoint cutoff and the exclusion of pairs with one unhappy member.",
+      "credit": "Harry E. Neel supplied the sequence and examples. Amiram Eldar corrected the printed list and supplied the program. The three further values are a reproduction of the stated search.",
+      "motivation": "The search continues beyond the printed list. What does the full scan return?",
+      "statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nThe $50000$th prime is $611953$. With both endpoints among these first $50000$ primes, the complete list of smaller members consists of the following $36$ values printed in A396234\n\n$2333,3323,12143,21143,21341,23893$\n\n$30097,32303,33023,123401,213223,221233$\n\n$230303,238093,245783,254873,278543,280933$\n\n$289033,300233,302411,302983,304211,312401$\n\n$323003,329083,336397,340121,342101,344963$\n\n$396443,398023,401231,413201,475283,478253$\n\nfollowed by $482753,566653,574283$. These last three values come from reproducing the search at the program’s stated limit.\n\nFor the first pair the orbits are $2333\\to31\\to10\\to1$ and $2339\\to103\\to10\\to1$, with $S(1)=1$. The primes $3301,3307$ are consecutive. The first is happy but the second is not, so $3301$ is excluded.",
+      "title": "Consecutive happy prime pairs six apart among the first fifty thousand primes"
+    },
+    "zh": {
+      "contribution": "逐一检查整个区间可以核实相邻条件、末端范围以及只有一端是快乐数时的排除规则。",
+      "credit": "Harry E. Neel 给出数列和例子，Amiram Eldar 更正了数表并提供程序。末三项是按该程序的搜索范围复算所得。",
+      "motivation": "正文数表的末项还没有达到程序的搜索上限。完整搜索会得到哪些项？",
+      "statement": "记 $S(n)$ 为正整数 $n$ 的十进制各位数字的平方和。若反复施行 $S$ 能到达 $1$，就称 $n$ 为快乐数。考虑一对相邻素数 $p$ 和 $p+6$，要求两者都是快乐数，且 $S(p)$ 和 $S(p+6)$ 也都是素数。\n\n第 $50000$ 个素数是 $611953$。当两个素数都在前 $50000$ 个素数中时，所有符合条件的较小素数依次为 A396234 正文列出的以下 $36$ 项\n\n$2333,3323,12143,21143,21341,23893$\n\n$30097,32303,33023,123401,213223,221233$\n\n$230303,238093,245783,254873,278543,280933$\n\n$289033,300233,302411,302983,304211,312401$\n\n$323003,329083,336397,340121,342101,344963$\n\n$396443,398023,401231,413201,475283,478253$\n\n以及紧随其后的 $482753,566653,574283$。最后三项来自按原文程序指定范围进行的复算。\n\n第一对的轨道是 $2333\\to31\\to10\\to1$ 和 $2339\\to103\\to10\\to1$，且 $S(1)=1$。素数 $3301,3307$ 相邻，前者是快乐数，后者不是，因此排除 $3301$。",
+      "title": "前五万个素数中相差六且首轮迭代值均为素数的相邻快乐素数对"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-041033-8872-NeelHappyPrimePairTable",
+  "review_scope": {
+    "boundary_cases": "The first conjunct counts primes up to and including the cutoff. The list covers starts whose upper endpoint is within range. The example identities and the exclusion of 3301 are included explicitly.",
+    "correspondence": {
+      "conclusion": "Exact membership, the prime cutoff and the example orbits.",
+      "correspondence": "The digit list is decimal. Squaring and adding ignores its order. Each endpoint has its own existential iterate. Both first images must be prime. Excluding every prime strictly inside the gap enforces adjacency. The first conjunct counts primes up to and including the cutoff. The list covers starts whose upper endpoint is within range. The example identities and the exclusion of 3301 are included explicitly.",
+      "definitions": "Require $p+6\\le 611953$. The limit counts primes. The iteration is unrestricted in length.",
+      "hypotheses": "A start whose larger partner is within the cutoff.",
+      "reviewer": "site-review-mVd6K7BnAaoW20OFPX4CEGoWVV0R5Sp8axa6NoJ5Wkw",
+      "scope": "The first conjunct counts primes up to and including the cutoff. The list covers starts whose upper endpoint is within range. The example identities and the exclusion of 3301 are included explicitly.",
+      "source_statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nThe $50000$th prime is $611953$. With both endpoints among these first $50000$ primes, the complete list of smaller members consists of the following $36$ values printed in A396234\n\n$2333,3323,12143,21143,21341,23893$\n\n$30097,32303,33023,123401,213223,221233$\n\n$230303,238093,245783,254873,278543,280933$\n\n$289033,300233,302411,302983,304211,312401$\n\n$323003,329083,336397,340121,342101,344963$\n\n$396443,398023,401231,413201,475283,478253$\n\nfollowed by $482753,566653,574283$. These last three values come from reproducing the search at the program’s stated limit.\n\nFor the first pair the orbits are $2333\\to31\\to10\\to1$ and $2339\\to103\\to10\\to1$, with $S(1)=1$. The primes $3301,3307$ are consecutive. The first is happy but the second is not, so $3301$ is excluded."
+    },
+    "dependencies": "Decimal digits, list sum, primality, iteration and the natural order.",
+    "domains": "Require $p+6\\le 611953$. The limit counts primes. The iteration is unrestricted in length.",
+    "nonvacuity": "The pair beginning at 2333 is included and the pair beginning at 3301 is excluded.",
+    "preparer": "site-publication-30bc2de9cee5c6b24a76c5e529958f48c2e5caa8",
+    "reviewer": "site-review-mVd6K7BnAaoW20OFPX4CEGoWVV0R5Sp8axa6NoJ5Wkw",
+    "source_sha256": "1193b19ef7891bc89da89942589eb8c448cd855f44ab5aee584b6838472ea3c5",
+    "target_digest": "cfc6e064ee7d1ec174fbbe775427bd4661053cea1dab3aa5092ebe4ff7921073"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Harry E. Neel"
+    ],
+    "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines two through five, examples on lines ten and twelve, and the computation on line fourteen.",
+    "path": "README.md",
+    "prior_credit": "Harry E. Neel supplied the sequence and examples. Amiram Eldar corrected the printed list and supplied the program. The three further values are a reproduction of the stated search.",
+    "revision": "30bc2de9cee5c6b24a76c5e529958f48c2e5caa8",
+    "sha256": "1193b19ef7891bc89da89942589eb8c448cd855f44ab5aee584b6838472ea3c5"
+  },
+  "source_digest": "1193b19ef7891bc89da89942589eb8c448cd855f44ab5aee584b6838472ea3c5",
+  "sources": {
+    "README.md": {
+      "sha256": "1193b19ef7891bc89da89942589eb8c448cd855f44ab5aee584b6838472ea3c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Digits.Defs\nimport Mathlib.Logic.Function.Iterate\n\ndef neelStep (n : ℕ) : ℕ := ((Nat.digits 10 n).map (fun x => x ^ 2)).sum\n\ndef neelHappy (n : ℕ) : Prop := ∃ k : ℕ, neelStep^[k] n = 1\n\ndef neelPair (p : ℕ) : Prop :=\n  p.Prime ∧ (p + 6).Prime ∧ (∀ t : ℕ, p < t → t < p + 6 → ¬ t.Prime) ∧\n  neelHappy p ∧ neelHappy (p + 6) ∧ (neelStep p).Prime ∧ (neelStep (p + 6)).Prime\n\ndef neelStarts : List ℕ :=\n  [2333,3323,12143,21143,21341,23893,30097,32303,33023,123401,213223,\n   221233,230303,238093,245783,254873,278543,280933,289033,300233,\n   302411,302983,304211,312401,323003,329083,336397,340121,342101,344963,396443,398023,401231,413201,475283,478253,\n   482753,566653,574283]\n\ndef wishpool_target_prop : Prop :=\n  ((List.range 611954).filter (fun n => decide n.Prime)).length = 50000 ∧\n  Nat.Prime 611953 ∧\n  (∀ p : ℕ, p + 6 ≤ 611953 → (neelPair p ↔ p ∈ neelStarts)) ∧\n  neelStep 2333 = 31 ∧ neelStep 2339 = 103 ∧\n  neelStep 31 = 10 ∧ neelStep 103 = 10 ∧ neelStep 10 = 1 ∧ neelStep 1 = 1 ∧\n  Nat.Prime 3301 ∧ Nat.Prime 3307 ∧ (∀ t : ℕ, 3301 < t → t < 3307 → ¬ t.Prime) ∧\n  neelHappy 3301 ∧ ¬ neelHappy 3307 ∧ ¬ neelPair 3301\n",
+    "state": "preparing",
+    "target_digest": "cfc6e064ee7d1ec174fbbe775427bd4661053cea1dab3aa5092ebe4ff7921073"
+  },
+  "target_id": "proposition"
+}

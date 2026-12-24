@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261224-041033-8872-NeelHappyPrimePairTable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "cfc6e064ee7d1ec174fbbe775427bd4661053cea1dab3aa5092ebe4ff7921073",
+      "source": {
+        "revision": "30bc2de9cee5c6b24a76c5e529958f48c2e5caa8",
+        "path": "README.md",
+        "sha256": "1193b19ef7891bc89da89942589eb8c448cd855f44ab5aee584b6838472ea3c5",
+        "authors": [
+          "Harry E. Neel"
+        ],
+        "locator": "Harry E. Neel, OEIS A396234, revision thirty one, lines two through five, examples on lines ten and twelve, and the computation on line fourteen.",
+        "prior_credit": "Harry E. Neel supplied the sequence and examples. Amiram Eldar corrected the printed list and supplied the program. The three further values are a reproduction of the stated search."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $S(n)$ be the sum of the squares of the decimal digits of $n$. Call $n$ happy if some iterate of $S$ reaches $1$. Consider consecutive primes $p$ and $p+6$ such that both are happy and $S(p)$ and $S(p+6)$ are both prime.\n\nThe $50000$th prime is $611953$. With both endpoints among these first $50000$ primes, the complete list of smaller members consists of the following $36$ values printed in A396234\n\n$2333,3323,12143,21143,21341,23893$\n\n$30097,32303,33023,123401,213223,221233$\n\n$230303,238093,245783,254873,278543,280933$\n\n$289033,300233,302411,302983,304211,312401$\n\n$323003,329083,336397,340121,342101,344963$\n\n$396443,398023,401231,413201,475283,478253$\n\nfollowed by $482753,566653,574283$. These last three values come from reproducing the search at the program’s stated limit.\n\nFor the first pair the orbits are $2333\\to31\\to10\\to1$ and $2339\\to103\\to10\\to1$, with $S(1)=1$. The primes $3301,3307$ are consecutive. The first is happy but the second is not, so $3301$ is excluded.",
+          "title": "Consecutive happy prime pairs six apart among the first fifty thousand primes",
+          "value": "Checking the whole interval tests adjacency, the endpoint cutoff and the exclusion of pairs with one unhappy member."
+        },
+        "zh": {
+          "statement": "记 $S(n)$ 为正整数 $n$ 的十进制各位数字的平方和。若反复施行 $S$ 能到达 $1$，就称 $n$ 为快乐数。考虑一对相邻素数 $p$ 和 $p+6$，要求两者都是快乐数，且 $S(p)$ 和 $S(p+6)$ 也都是素数。\n\n第 $50000$ 个素数是 $611953$。当两个素数都在前 $50000$ 个素数中时，所有符合条件的较小素数依次为 A396234 正文列出的以下 $36$ 项\n\n$2333,3323,12143,21143,21341,23893$\n\n$30097,32303,33023,123401,213223,221233$\n\n$230303,238093,245783,254873,278543,280933$\n\n$289033,300233,302411,302983,304211,312401$\n\n$323003,329083,336397,340121,342101,344963$\n\n$396443,398023,401231,413201,475283,478253$\n\n以及紧随其后的 $482753,566653,574283$。最后三项来自按原文程序指定范围进行的复算。\n\n第一对的轨道是 $2333\\to31\\to10\\to1$ 和 $2339\\to103\\to10\\to1$，且 $S(1)=1$。素数 $3301,3307$ 相邻，前者是快乐数，后者不是，因此排除 $3301$。",
+          "title": "前五万个素数中相差六且首轮迭代值均为素数的相邻快乐素数对",
+          "value": "逐一检查整个区间可以核实相邻条件、末端范围以及只有一端是快乐数时的排除规则。"
+        }
+      }
+    }
+  }
 }
